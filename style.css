@@ -1,0 +1,57 @@
+:root{--ink:#2a1f3d;--paper:#fff5e2;--clay:#d94f2b;--sun:#ffc526;--teal:#0f7f7c;--dim:#6a5a72;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:#7cc4e8;overflow:hidden;overscroll-behavior:none}
+h1,h2,h3{font-family:"Dela Gothic One",Figtree,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button{font:700 15px/1 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:0 4px 0 #2a1f3d40;touch-action:manipulation;white-space:nowrap}
+button:hover{background:#fff}button:active{transform:translateY(3px);box-shadow:0 1px 0 #2a1f3d40}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+#start{position:fixed;left:max(5vw,20px);bottom:max(7vh,28px);max-width:560px;padding-right:20px;color:#fff;text-shadow:0 2px 14px #2a1f3dcc,0 1px 3px #2a1f3d}
+#start h1{font-size:clamp(36px,6vw,68px)}#start p{font-size:19px;font-weight:600;max-width:32em;margin:14px 0 22px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.big{font-size:18px;min-height:56px;padding:0 26px;background:var(--sun)}.big.alt{background:var(--paper)}
+body:not(.intro) #start,.intro #hud{display:none}
+#hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#hud button{pointer-events:auto}
+#places{position:absolute;top:14px;left:14px;right:430px;display:flex;gap:6px;overflow-x:auto;pointer-events:auto;padding-bottom:6px;scrollbar-width:none}
+#places button{flex:none;padding:0 13px}#places .here{background:var(--sun)}
+#tools{position:absolute;top:14px;right:14px;display:flex;gap:6px}#tools button{padding:0 13px;background:var(--ink);color:var(--paper)}#tools button:hover{background:#443560}
+#quest{position:absolute;top:72px;left:16px;display:grid;color:#fff;text-shadow:0 1px 4px #2a1f3d,0 0 12px #2a1f3d90;font-weight:600}
+#game{position:absolute;top:74px;left:50%;transform:translateX(-50%);background:var(--clay);color:#fff;font:400 24px "Dela Gothic One",Figtree,sans-serif;padding:10px 22px;border-radius:14px;white-space:nowrap}
+#bar{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+#bar button{width:50px;height:50px;padding:0;position:relative;display:grid;place-items:center}
+#bar button.on{background:var(--sun);transform:translateY(-7px)}
+#bar i{width:26px;height:26px;border-radius:5px;background:var(--c);box-shadow:inset -7px -7px 0 #0002}
+#bar small{position:absolute;right:5px;bottom:4px;font-size:11px}
+#keys{position:absolute;bottom:8px;left:0;right:0;margin:0;text-align:center;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 4px #2a1f3d,0 0 8px #2a1f3d}
+#act{position:absolute;left:0;top:0;background:var(--sun);transform:translate(-50%,-50%)}#act:active{transform:translate(-50%,-45%)}
+#act kbd{font:inherit;background:var(--ink);color:var(--paper);border-radius:5px;padding:3px 7px;margin-left:8px}
+#bub{position:absolute;left:0;top:0;max-width:230px;background:#fff;border-radius:14px 14px 14px 3px;padding:9px 13px;font-size:14px;font-weight:600;line-height:1.35}
+#stick{display:none;position:absolute;left:22px;bottom:104px;width:116px;height:116px;border-radius:50%;background:#2a1f3d55;pointer-events:auto;touch-action:none}
+#stick i{position:absolute;left:34px;top:34px;width:48px;height:48px;border-radius:50%;background:var(--paper)}
+#jump{display:none;position:absolute;right:22px;bottom:118px;width:84px;height:84px;border-radius:50%;padding:0}
+.touch #stick,.touch #jump{display:block}.touch #keys,.touch kbd{display:none}.touch #bar{bottom:18px}
+#toast{position:fixed;left:50%;top:128px;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;width:min(92vw,460px)}
+#toast p{margin:0;background:var(--ink);color:var(--paper);border-radius:14px;padding:11px 18px;font-weight:600;animation:drop .3s}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+#panel{position:fixed;right:14px;top:72px;bottom:14px;width:min(400px,calc(100vw - 28px));background:var(--paper);border-radius:22px;padding:26px 24px;overflow:auto;animation:in .25s;overscroll-behavior:contain}
+@keyframes in{from{transform:translateX(40px);opacity:0}}
+#panel h2{font-size:29px;padding-right:44px}#panel .k{color:var(--dim);font-weight:600;margin:6px 0 14px}#panel p{margin:0 0 12px}
+#panel .x{position:absolute;right:14px;top:14px;width:44px;padding:0;font-size:22px;background:none;box-shadow:none}
+ul{padding-left:20px;margin:0 0 16px}li{margin:5px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 18px;list-style:none}.tags li{margin:0;background:#f3dcae;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+a.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none}a.btn:hover{background:#0a6663}a.btn.alt{background:var(--ink)}
+#panel .big{margin-bottom:16px;background:var(--clay);color:#fff}
+#quick{position:fixed;inset:0;overflow:auto;background:var(--paper)}
+#quick>*{padding:clamp(32px,5vw,64px) max(5vw,20px)}
+#quick header{background:var(--teal);color:#fff}#quick header h1{font-size:clamp(36px,6vw,60px)}#quick header p{font-size:19px;max-width:40em}
+#quick header a.btn,#quick header button{background:var(--paper);color:var(--ink);min-height:46px;box-shadow:none}#quick header button{background:var(--sun)}
+#quick h2{font-size:32px;margin-bottom:22px}#quick h3{font:700 19px/1.3 Figtree,sans-serif}
+#quick .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 36px}
+#quick .grid p{margin:4px 0 8px}#quick .k{color:var(--dim);font-weight:600}#quick a:not(.btn){color:var(--teal);font-weight:700;margin-right:14px}
+#quick .sun{background:var(--sun)}#quick .sun .k{color:#4d3d2a}
+@media(max-width:1180px){#places{right:14px;top:66px}#tools{left:14px}#quest{top:122px}#game{top:122px}#toast{top:176px}#panel{top:122px}}
+@media(max-width:640px){#tools button,#places button{font-size:14px;padding:0 11px}#tools{gap:5px;right:auto}#bar button:nth-child(n+6){display:none}#panel{top:auto;left:0;right:0;bottom:0;width:100%;max-height:62%;border-radius:22px 22px 0 0;animation:none}#start p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

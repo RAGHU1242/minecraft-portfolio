@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raghavendra Mukku</title>
+<meta name="description" content="Raghavendra Mukku, final-year IT student in Hyderabad. A portfolio you can walk around, break and launch.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1l7 4-7 4-7-4z' fill='%23ffc526'/><path d='M1 5l7 4v7l-7-4z' fill='%23df5f3b'/><path d='M15 5l-7 4v7l7-4z' fill='%231a9e9a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body class="intro">
+<canvas id="view" aria-label="3D block world. Use the Quick view button for a plain text version."></canvas>
+
+<section id="start">
+  <h1>Raghavendra Mukku</h1>
+  <p>I'm a final-year IT student in Hyderabad. This portfolio is a world. Walk it, break it, launch it.</p>
+  <div class="row"><button id="enter" class="big">Enter the world</button><button id="facts" class="big alt">Quick view</button></div>
+</section>
+
+<div id="hud">
+  <nav id="places" aria-label="Fly to a place"></nav>
+  <div id="tools">
+    <button id="bQuick">Quick view</button><button id="bNight" aria-pressed="false">Night</button><button id="bSound" aria-pressed="true">Sound on</button><button id="bReset">Rebuild</button>
+  </div>
+  <div id="quest"><b id="qn">0 of 7 places found</b><span id="qm">0 of 5 mangoes</span></div>
+  <div id="game" hidden></div>
+  <div id="bar" role="toolbar" aria-label="Hammer and blocks"></div>
+  <p id="keys"></p>
+  <button id="act" hidden></button>
+  <div id="bub" hidden></div>
+  <div id="stick" aria-hidden="true"><i></i></div><button id="jump">Jump</button>
+</div>
+<div id="toast" role="status"></div>
+<aside id="panel" aria-live="polite" hidden></aside>
+<main id="quick" hidden></main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
